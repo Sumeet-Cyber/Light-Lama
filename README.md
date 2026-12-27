@@ -2,6 +2,12 @@
 
 A lightweight, local, document-grounded terminal Q&A and text-generation tool powered by [Ollama](https://ollama.com). Light-lama answers **only** from your local `.txt` and `.md` files, uses a code-level relevance gate to prevent hallucinations, and is tuned for CPU-only Linux machines with 16 GB RAM.
 
+## The Story:
+So everyone in my friend circle was talking about claude code and OpenAI's Codex. And well, I being me, tried out the Open Source alternative, OpenClaude. The Idea is really great, until I tell you that I don't own a dedicated gpu to run the software. Still I went on and installed it, tweaked it for a low power machine and gave my very first, super simple prompt-"Write me a Python function to print "Hello SJ". Then I waited patiently, the fans whirled, I saw a jump in my terminal window running htop, and then after a while fans stopped with no output on the window.
+I tried to go down the rabbit hole and find out what went wrong. Turns out the OpenClaude frontend will close any connection with Ollama backend if a replay is not received in 120 seconds. Even after reducing the context window and using very models with least parameters which would not hallucinate I could not make my laptop run that first prompt.
+So, I made this small side project with help of AI agents to use them on my local machine. I would say the final tuning is still under the way and the need for more computational power is still very much there, but hey at least I got my answer!
+
+
 ## Prerequisites
 
 - Python **3.10+**
@@ -126,4 +132,3 @@ cache_dir = "~/Downloads/Light-lama/.cache"
 pip install -e ".[dev]"
 pytest
 ```
-# Light-Lama
